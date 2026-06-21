@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaMont Noir — The Threshold</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@200;300&display=swap" rel="stylesheet">
+    <style>
+        :root { --film-noir: #1A1410; --gilded: #C9A050; --aged-ivory: #F0E6C8; }
+
+        @font-face {
+            font-family: 'Ogg';
+            src: url('fonnts.com-Ogg_Roman.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        body { background-color: var(--film-noir); color: var(--aged-ivory); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; }
+
+        /* ── LAYERS ── */
+        #threshold { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .velvet { position: absolute; inset: 0; background: url('88680.jpg'); background-size: cover; mix-blend-mode: multiply; opacity: 0; z-index: 1; transition: opacity 2s; }
+        .chandelier { position: absolute; top: -10%; width: 100%; height: 70vh; background: url('88647.jpg'); background-size: cover; mix-blend-mode: screen; opacity: 0; z-index: 3; transition: opacity 3s; }
+
+        /* ── DESCENT ARCHITECTURE ── */
+        #descent { min-height: 100vh; position: relative; padding: 100px 20px; display: flex; align-items: center; justify-content: center; }
+        .nave { position: absolute; inset: 0; background: url('88673.png'); background-size: cover; opacity: 0.4; filter: sepia(100%) hue-rotate(130deg); z-index: 1; }
+        .reveal-text { opacity: 0; transform: translateY(15px); transition: opacity 1.2s, transform 1.2s; z-index: 5; position: relative; }
+        .reveal-text.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RELIC GRID ── */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 20px; background: var(--film-noir); }
+        .relic { height: 250px; background-size: cover; background-position: center; border: 1px solid var(--gilded); opacity: 0.7; transition: 0.6s; }
+        .relic:hover { opacity: 1; border-color: white; }
+    </style>
+</head>
+<body>
+
+    <section id="threshold">
+        <div class="velvet" id="velvet"></div>
+        <div class="chandelier" id="chandelier"></div>
+        <h1 style="font-family: 'Ogg'; color: var(--gilded); z-index: 10;">LAMONT NOIR</h1>
+    </section>
+
+    <section id="descent">
+        <div class="nave"></div>
+        <p class="reveal-text" style="font-size: 2rem;">You have been photographed. You have not yet been imaged.</p>
+    </section>
+
+    <section class="grid">
+        <div class="relic" style="background-image: url('88661.jpg');"></div>
+        <div class="relic" style="background-image: url('88647.jpg');"></div>
+        <div class="relic" style="background-image: url('88678.jpg');"></div>
+        <div class="relic" style="background-image: url('88677.jpg');"></div>
+        <div class="relic" style="background-image: url('88676.jpg');"></div>
+        <div class="relic" style="background-image: url('88675.jpg');"></div>
+        <div class="relic" style="background-image: url('88674.jpg');"></div>
+        <div class="relic" style="background-image: url('88672.png');"></div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Materialize sequence
+            setTimeout(() => { document.getElementById('velvet').style.opacity = "1"; }, 500);
+            setTimeout(() => { document.getElementById('chandelier').style.opacity = "0.3"; }, 1000);
+            
+            // Emergence animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            });
+            document.querySelectorAll('.reveal-text').forEach(p => observer.observe(p));
+        });
+    </script>
+</body>
+</html>
